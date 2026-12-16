@@ -13,7 +13,7 @@ web dashboard plus a JSON API.
 | TCP connect probe (27 common ports by default) | Open ports, and liveness (even a "closed" RST proves the host is up) |
 | ICMP ping (via the OS `ping` tool, no admin rights needed) | Liveness + TTL (OS hint) |
 | NetBIOS node status (UDP 137) | Windows computer name, domain/workgroup, MAC — works across routed subnets |
-| SNMP v2c (UDP 161) | sysName, sysDescr, sysLocation, sysContact, sysObjectID |
+| SNMP v2c (UDP 161) | sysName, sysDescr, sysLocation, sysContact, sysObjectID, and the serial number on printers, switches, routers, firewalls and UPSes that publish it |
 | ARP cache | MAC addresses on local subnets, and hosts that block everything else |
 | Reverse DNS | DNS hostname |
 | Banners | SSH/FTP/SMTP/Telnet banners, HTTP `Server` header and page `<title>` |
@@ -367,7 +367,7 @@ src/
     targets.rs         CIDR / range / hostname parsing
     probe.rs           TCP probe, ping, reverse DNS, banners, HTTP
     netbios.rs         NBSTAT query
-    snmp.rs            SNMP v2c GET (hand-rolled BER)
+    snmp.rs            SNMP v2c GET/GETNEXT (hand-rolled BER)
     arp.rs             ARP cache parsing (Windows, Linux, macOS)
     oui.rs             MAC vendor lookup
     classify.rs        device-type / OS fingerprinting
