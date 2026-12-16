@@ -350,15 +350,19 @@ impl WinInventory {
         ["vmware", "virtual machine", "virtualbox", "kvm", "qemu", "hvm domu", "xen"].iter().any(|k| m.contains(k))
     }
 
-    /// Serial numbers like "To be filled by O.E.M." are placeholders, not data.
     pub fn real_serial(&self) -> Option<String> {
-        let s = self.serial_number.as_deref()?.trim();
-        let l = s.to_lowercase();
-        if s.is_empty() || l.contains("o.e.m") || l.contains("default string") || l == "none" || l == "0" || l == "system serial number" {
-            return None;
-        }
-        Some(s.to_string())
+        real_serial(self.serial_number.as_deref()?)
     }
+}
+
+/// Serial numbers like "To be filled by O.E.M." are placeholders, not data.
+pub fn real_serial(raw: &str) -> Option<String> {
+    let s = raw.trim();
+    let l = s.to_lowercase();
+    if s.is_empty() || l.contains("o.e.m") || l.contains("default string") || l == "none" || l == "0" || l == "system serial number" {
+        return None;
+    }
+    Some(s.to_string())
 }
 
 /// PowerShell 5.1's ConvertTo-Json renders arrays inconsistently: a plain array, a bare object

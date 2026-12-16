@@ -700,6 +700,7 @@ impl Db {
         let order = match f.sort.as_deref() {
             Some("name") => "COALESCE(NULLIF(a.name_override,''), a.netbios_name, a.hostname, a.ip) COLLATE NOCASE",
             Some("mac") => "a.mac",
+            Some("serial") => "a.serial_number COLLATE NOCASE",
             Some("vendor") => "a.vendor COLLATE NOCASE",
             Some("type") => "a.device_type",
             Some("os") => "a.os_guess",
@@ -839,6 +840,8 @@ impl Db {
         const TRACKED: &[&str] =
             &["ip", "mac", "hostname", "netbios_name", "os_guess", "device_type", "snmp_descr", "status"];
 
+        let snmp_serial = h.snmp.as_ref().and_then(|s| s.serial.clone());
+
         let (asset_id, is_new) = match existing {
             None => {
                 tx.execute(
@@ -884,6 +887,14 @@ impl Db {
                 (id, false)
             }
         };
+
+        // Fill a blank serial only: IT-entered and credentialed-inventory values win.
+        if let Some(sn) = snmp_serial {
+            tx.execute(
+                "UPDATE assets SET serial_number=?1 WHERE id=?2 AND (serial_number IS NULL OR serial_number='')",
+                params![sn, asset_id],
+            )?;
+        }
         let ip_num: i64 = match h.ip {
             std::net::IpAddr::V4(v4) => u32::from(v4) as i64,
             std::net::IpAddr::V6(_) => 0,
