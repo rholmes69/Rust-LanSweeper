@@ -464,17 +464,17 @@ fn assets_table(assets: &[Asset], sort_base: Option<(&AssetQuery, String)>) -> S
         .iter()
         .map(|a| {
             format!(
-                "<tr><td class=mono>{}</td><td>{}</td><td>{}</td><td class=mono>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td class=muted style='white-space:nowrap'>{}</td></tr>",
-                esc(&a.ip), asset_name_link(a), opt(&a.site), opt(&a.mac), opt(&a.vendor), opt(&a.device_type),
+                "<tr><td class=mono>{}</td><td>{}</td><td class=mono>{}</td><td>{}</td><td class=mono>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td>{}</td><td class=muted style='white-space:nowrap'>{}</td></tr>",
+                esc(&a.ip), asset_name_link(a), opt(&a.serial_number), opt(&a.site), opt(&a.mac), opt(&a.vendor), opt(&a.device_type),
                 opt(&a.os_guess), a.open_ports, status_pill(&a.status), esc(&a.last_seen)
             )
         })
         .collect();
     format!(
-        "<table><tr>{}{}{}{}{}{}{}{}{}{}</tr>{}</table>",
-        th("ip", "IP"), th("name", "Name"), th("site", "Site"), th("mac", "MAC"), th("vendor", "Vendor"), th("type", "Type"),
+        "<table><tr>{}{}{}{}{}{}{}{}{}{}{}</tr>{}</table>",
+        th("ip", "IP"), th("name", "Name"), th("serial", "Serial number"), th("site", "Site"), th("mac", "MAC"), th("vendor", "Vendor"), th("type", "Type"),
         th("os", "OS"), th("ports", "Ports"), th("status", "Status"), th("last_seen", "Last seen"),
-        if rows.is_empty() { "<tr><td colspan=10 class=muted>No matching assets</td></tr>".into() } else { rows }
+        if rows.is_empty() { "<tr><td colspan=11 class=muted>No matching assets</td></tr>".into() } else { rows }
     )
 }
 

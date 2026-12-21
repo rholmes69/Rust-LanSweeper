@@ -475,7 +475,7 @@ const README: &str = include_str!("../../README.md");
 const DATA_MODEL_DOC: &str = "## How RustSweeper collects data\n\
 Agentless discovery per IP: TCP connect probe of common ports (a refused connection still proves the host is up), \
 ICMP ping via the OS (TTL hints the OS), NetBIOS node status on UDP 137 (Windows name, domain, MAC), SNMP v2c GET of \
-the MIB-II system group (sysName/sysDescr/sysLocation/sysContact), the local ARP cache (MACs on the same subnet, plus \
+the MIB-II system group (sysName/sysDescr/sysLocation/sysContact) and the device serial number where the agent publishes it, the local ARP cache (MACs on the same subnet, plus \
 hosts that block everything else), reverse DNS, and banners (SSH/FTP/SMTP/Telnet, HTTP Server header and <title>). \
 MAC prefixes map to vendors. A heuristic classifier assigns device_type and os_guess. Assets are matched across scans \
 by MAC first, then IP; changes are recorded in the 'changes' dataset. A device is marked offline when a scan covering \
